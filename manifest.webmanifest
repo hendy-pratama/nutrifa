@@ -1,0 +1,11 @@
+{
+ "id":"./","name":"Nutrifa - Catat Nutrisi","short_name":"Nutrifa","lang":"id",
+ "description":"Pencatat makanan, minuman, dan gizi harian.",
+ "start_url":"./","scope":"./","display":"standalone","orientation":"portrait",
+ "background_color":"#08643a","theme_color":"#11874a","categories":["health","food"],
+ "icons":[
+  {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+  {"src":"icon-512.png","sizes":"512x512","type":"image/png"},
+  {"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+ ]
+}
