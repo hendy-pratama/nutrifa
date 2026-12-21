@@ -1333,7 +1333,7 @@ render();
 /* masuk & sinkronisasi cloud */
 const SYNC='nutrifa_sync',TBL='nutrifa_data';
 let sb=null,CU=null,busy=0,pend=0,ver=0,timer=0,msg='',daftar=true,dlgOpen=false;
-try{sb=window.supabase.createClient('https://owbffixzxdpboqtvgyjp.supabase.co','sb_publishable_aUSbBOKAtv9vO7Wthcxd7g_Wg_nxU1I')}catch(e){}
+try{sb=window.supabase.createClient('https://pejukxnhwxhfjbmuvkrz.supabase.co','sb_publishable_r3zffKknNqrvysEd-slA9Q_BPJ5Mxhs')}catch(e){}
 const meta=()=>{try{return JSON.parse(localStorage.getItem(SYNC))||{}}catch(e){return{}}};
 const setMeta=o=>{try{localStorage.setItem(SYNC,JSON.stringify({...meta(),...o}))}catch(e){}};
 const hasData=()=>!!(S.prof||S.tgt||S.log.length||S.custom.length||Object.keys(S.water).length);
