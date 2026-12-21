@@ -68,7 +68,7 @@ h2{font-size:18px;font-weight:800;margin:22px 4px 8px}
 .macros{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
 .macros div{min-width:0}.macros b{display:block;font-size:13.5px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 .macros .bar{background:#ffffff26;height:12px;margin:7px 0 0}.macros .bar u{background:#9bf0be}.macros .bar.over u{background:#ffe81f}
-.hfoot{display:flex;align-items:center;gap:6px;margin-top:16px;font-weight:800;font-size:14px}.hfoot svg{width:17px;height:17px}
+.hfoot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:20px}.hfoot b{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:800;line-height:18px}.hfoot small{font-size:10px;line-height:18px}.hfoot svg{width:17px;height:17px}
 
 /* ringkasan */
 .sumc .big2{font-size:26px;font-weight:800;letter-spacing:-.02em}
@@ -198,6 +198,7 @@ svg.fi{stroke:none;width:24px;height:24px}
 .logo{stroke:none}
 #splash{background:linear-gradient(135deg,#8ade3c,#139150 60%,#08643a)}
 #splash svg.logo{width:104px;height:112px}
+#splash .by{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);text-align:center;color:#fff;font-size:13px;opacity:.9}#splash .by b{font-size:13px;letter-spacing:0}
 .hero{background:radial-gradient(circle at 0 0,#8ade3c99,transparent 55%),linear-gradient(135deg,#139150,#08643a)}
 .ring .rp{stroke:#ff8a3d}.ring.ov .rp{stroke:#ff5a5f}
 nav .add{background:linear-gradient(135deg,#8ade3c,#139150 65%,#08643a)}
@@ -317,7 +318,7 @@ dialog label.ketik{flex-direction:column;align-items:stretch;gap:4px}.ketik inpu
 .scan[hidden]{display:none}
 </style>
 </head><body>
-<div id="splash" aria-hidden="true"><div class="lg"><svg class="logo" viewBox="150 130 724 770" aria-hidden="true"><path fill='#fff' d='M461 431C432 415 405 412 386 412C302 412 213 478 213 609C213 737 280 862 403 862C433 862 461 854 487 839C513 854 540 862 570 862C693 862 760 737 760 609C760 478 671 412 587 412C560 412 536 418 512 431C513 364 535 309 585 266C602 252 598 219 572 218Q562 218 554 225C494 275 463 342 461 431ZM572 303C588 228 650 175 728 175Q778 175 809 201C788 272 720 321 645 321Q603 321 572 303Z'/></svg><b>Nutrifa</b></div></div>
+<div id="splash" aria-hidden="true"><div class="lg"><svg class="logo" viewBox="150 130 724 770" aria-hidden="true"><path fill='#fff' d='M461 431C432 415 405 412 386 412C302 412 213 478 213 609C213 737 280 862 403 862C433 862 461 854 487 839C513 854 540 862 570 862C693 862 760 737 760 609C760 478 671 412 587 412C560 412 536 418 512 431C513 364 535 309 585 266C602 252 598 219 572 218Q562 218 554 225C494 275 463 342 461 431ZM572 303C588 228 650 175 728 175Q778 175 809 201C788 272 720 321 645 321Q603 321 572 303Z'/></svg><b>Nutrifa</b></div><p class="by" translate="no">dibuat oleh <b>jago-jualan.com</b></p></div>
 <div class="row"><button class="pill" id="bk" data-a="unset" aria-label="Kembali" hidden>‹</button><h1 id="ttl">Hari Ini</h1><div style="display:flex;gap:8px"><button class="pill" id="cl" data-a="acct" aria-label="Masuk"></button><button class="pill" id="set" data-a="openset" aria-label="Pengaturan"></button><button class="pill" id="theme" data-a="theme" aria-label="Ganti tema"></button></div></div>
 <button id="mini" type="button" aria-label="Kembali ke atas" onclick="scrollTo({top:0,behavior:'smooth'})"></button>
 <main id="view"></main>
@@ -952,7 +953,7 @@ function viewHome(){
  let at=0;const arcs=HM.map((x,i)=>{const len=Math.min(1,x.r)*C/4,a=len?`<circle class="ra" cx="60" cy="60" r="52" style="stroke:${x.w};--c:${C};--i:${i}" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-at}" transform="rotate(-90 60 60)"/>`:'';at+=len;return a}).join('');
  const pct=Math.round(HM.reduce((a,x)=>a+Math.min(1,x.r),0)/4*100);
  const hero=`<section class="hero${performance.now()<2800?' kilap':''}"><div class="hrow"><div class="ringw"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="52"/>${arcs}</svg><div class="rc"><b><span data-cu="pct" data-v="${pct}">${pct}</span>%</b><small>terpenuhi</small></div></div>
- <div class="hr"><small>${left>=0?'Sisa kalori':'Kelebihan kalori'}</small><b><span data-cu="left" data-v="${Math.abs(left)}">${nf(Math.abs(left))}</span> <i>kcal</i></b><span class="hchip">${L.length?ks[1]:'Belum ada catatan'}</span></div></div><div class="macros">${mac}</div><div class="hfoot"><svg class="logo" viewBox="150 130 724 770" aria-hidden="true"><path fill='#fff' d='M461 431C432 415 405 412 386 412C302 412 213 478 213 609C213 737 280 862 403 862C433 862 461 854 487 839C513 854 540 862 570 862C693 862 760 737 760 609C760 478 671 412 587 412C560 412 536 418 512 431C513 364 535 309 585 266C602 252 598 219 572 218Q562 218 554 225C494 275 463 342 461 431ZM572 303C588 228 650 175 728 175Q778 175 809 201C788 272 720 321 645 321Q603 321 572 303Z'/></svg>Nutrifa</div></section>`;
+ <div class="hr"><small>${left>=0?'Sisa kalori':'Kelebihan kalori'}</small><b><span data-cu="left" data-v="${Math.abs(left)}">${nf(Math.abs(left))}</span> <i>kcal</i></b><span class="hchip">${L.length?ks[1]:'Belum ada catatan'}</span></div></div><div class="macros">${mac}</div><div class="hfoot" translate="no"><b><svg class="logo" viewBox="150 130 724 770" aria-hidden="true"><path fill='#fff' d='M461 431C432 415 405 412 386 412C302 412 213 478 213 609C213 737 280 862 403 862C433 862 461 854 487 839C513 854 540 862 570 862C693 862 760 737 760 609C760 478 671 412 587 412C560 412 536 418 512 431C513 364 535 309 585 266C602 252 598 219 572 218Q562 218 554 225C494 275 463 342 461 431ZM572 303C588 228 650 175 728 175Q778 175 809 201C788 272 720 321 645 321Q603 321 572 303Z'/></svg>Nutrifa</b><small>by jago-jualan.com</small></div></section>`;
  const needs=rs.filter(x=>x.nu.t!=='limit'),okN=needs.filter(x=>x.s[0]==='ok').length;
  let txt;
  if(!L.length&&!w)txt='<p>Belum ada catatan. Ketuk tombol + untuk mulai mencatat makanan. Tanpa asupan yang cukup, tubuh mudah lemas dan sulit fokus.</p>';
