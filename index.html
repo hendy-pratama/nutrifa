@@ -312,6 +312,11 @@ html.vt *{transition:none!important}
 dialog label.ketik{flex-direction:column;align-items:stretch;gap:4px}.ketik input{text-align:left!important}
 .cari{display:flex;align-items:stretch;gap:8px;margin-bottom:6px}.cari .srch{flex:1;min-width:0;border-radius:99px;padding-left:20px}.srch input{min-width:0}
 .scanbtn{flex:none;width:52px;min-height:52px;display:grid;place-items:center;border-radius:50%;background:var(--bg);color:var(--g)}.scanbtn svg{width:26px;height:26px;stroke-width:2}
+.fp label{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+dialog .fp label input,dialog .fp label select{text-align:left;width:100%}
+dialog .saran{background:var(--bg)}
+.ring-p{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;text-align:center}
+.ring-p div{background:var(--bg);border-radius:18px;padding:14px}.ring-p b{display:block;font-size:24px}.ring-p span{font-size:13px}
 .scan{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#000;margin-top:8px}
 .scan video{width:100%;height:100%;object-fit:cover}
 .scan i{position:absolute;left:12%;right:12%;top:32%;bottom:32%;border:3px solid #8ade3c;border-radius:14px}
@@ -849,7 +854,57 @@ const FOODS=[
 ["Muffin","1 buah",380,6,52,17,1,28,320,'c'],
 ["Eclair","1 buah",260,5,24,16,1,14,180,'c'],
 ["Panna cotta","1 cup",310,4,24,22,0,22,50,'c'],
-["Pisang nugget","5 potong",390,6,58,15,3,24,220,'c']
+["Pisang nugget","5 potong",390,6,58,15,3,24,220,'c'],
+["Seblak ceker","1 mangkuk",420,18,45,18,2,3,1400,'m'],
+["Seblak seafood","1 mangkuk",430,20,48,17,2,3,1500,'m'],
+["Seblak sosis bakso","1 mangkuk",480,17,50,23,2,4,1600,'m'],
+["Seblak mie","1 mangkuk",500,13,65,21,3,4,1500,'m'],
+["Seblak makaroni","1 mangkuk",450,11,62,17,2,3,1300,'m'],
+["Seblak tulang","1 mangkuk",400,17,42,18,2,3,1400,'m'],
+["Kerang rebus","1 porsi (100 g)",120,18,5,2.5,0,0,400,'m'],
+["Kerang saus padang","1 porsi",230,20,12,11,1,5,900,'m'],
+["Kepiting saus padang","1 porsi",320,24,14,18,1,6,1100,'m'],
+["Udang bakar","1 porsi (100 g)",150,22,3,5,0,2,450,'m'],
+["Udang asam manis","1 porsi",260,18,20,12,1,12,700,'m'],
+["Cumi bakar","1 porsi (100 g)",170,22,6,6,0,3,500,'m'],
+["Cumi hitam","1 porsi",200,20,6,10,1,1,700,'m'],
+["Ikan kakap bakar","1 potong",220,32,3,8,0,2,450,'m'],
+["Gurame goreng","1 porsi (150 g)",370,30,6,25,0,0,400,'m'],
+["Gurame asam manis","1 porsi",480,28,35,25,1,18,900,'m'],
+["Telur asin","1 butir",130,9,1,10,0,0,520,'m'],
+["Ayam kampung goreng","1 potong",250,27,1,15,0,0,450,'m'],
+["Cakalang suwir","3 sdm (50 g)",120,13,3,6,0.5,1,450,'m'],
+["Basreng","1 bungkus kecil (50 g)",250,6,28,13,1,1,600,'c'],
+["Wafer cokelat","5 keping (30 g)",160,2,19,8,1,11,60,'c'],
+["Wafer keju","5 keping (30 g)",160,2,18,9,0,9,110,'c'],
+["Makaroni pedas","1 bungkus (50 g)",260,4,28,14,1,1,500,'c'],
+["Keripik kentang","1 bungkus (50 g)",270,3,26,17,2,1,260,'c'],
+["Keripik singkong balado","50 g",260,1,31,14,2,8,300,'c'],
+["Keripik pisang","50 g",270,1,29,17,2,10,60,'c'],
+["Popcorn","1 cup (30 g)",150,3,17,8,3,1,200,'c'],
+["Stik keju","30 g",160,4,16,9,0,1,220,'c'],
+["Kacang atom","30 g",150,5,14,8,2,3,180,'c'],
+["Permen","3 butir",60,0,15,0,0,10,10,'c'],
+["Jelly","1 cup",70,0,17,0,0,14,30,'c'],
+["Maklor","1 porsi",320,9,38,15,1,2,600,'c'],
+["Cilor","5 tusuk",300,7,36,14,1,2,550,'c'],
+["Papeda gulung","3 tusuk",240,8,28,11,0,2,450,'c'],
+["Sosis mercon","2 tusuk",280,11,9,22,1,4,800,'c'],
+["Bakso aci","1 mangkuk",350,9,62,7,2,3,1300,'c'],
+["Mie lidi","1 bungkus (40 g)",200,4,25,9,1,1,450,'c'],
+["Cuanki","1 mangkuk",330,15,34,15,2,2,1200,'c'],
+["Tahu crispy","1 porsi",290,13,18,19,2,1,500,'c'],
+["Bakwan jagung","2 buah",260,5,30,14,3,4,350,'c'],
+["Tape goreng","3 potong",280,2,45,11,2,18,60,'c'],
+["Roti sobek","2 potong",260,7,42,7,2,10,280,'c'],
+["Puding","1 cup",150,3,27,3,0,22,80,'c'],
+["Agar-agar","1 potong",60,0,15,0,1,13,10,'c'],
+["Bakpia Pathok","2 buah",200,4,34,6,2,15,120,'c'],
+["Air mineral botol","1 botol (600 ml)",0,0,0,0,0,0,5,'n'],
+["Teh kemasan botol","1 botol (350 ml)",130,0,32,0,0,30,40,'n'],
+["Susu UHT cokelat","1 kotak (200 ml)",150,6,22,4.5,1,17,110,'n'],
+["Kurma","3 butir",70,0.6,18,0,2,16,0,'b'],
+["Salak pondoh","3 buah",100,0.5,25,0,3,18,5,'b']
 ];
 const NK=['kcal','p','c','f','fi','su','na'];
 const BASE=FOODS.map((f,i)=>({id:'b'+i,name:f[0],sv:f[1],cat:f[9],n:{kcal:f[2],p:f[3],c:f[4],f:f[5],fi:f[6],su:f[7],na:f[8]}}));
@@ -1000,6 +1055,7 @@ FI.mentega=D('M2 12l6-5h14l-5 5z','#fff3b0')+D('M2 12h15v8H2z','#ffd500')+D('M17
 FI.selai=D('M7 2h10v4H7z','#e63946')+D('M5 8c0-3 14-3 14 0v12c0 3-14 3-14 0z','#b5651d')+D('M7 12h10v6H7z','#ffe0a3');
 FI.skm=D('M5 4h14v17c0 3-14 3-14 0z','#adb5bd')+D('M5 8h14v11H5z','#1d4ed8')+C(12,13.500,3.500,'#fff')+D('M5 4c0-3 14-3 14 0s-14 3-14 0z','#dee2e6');
 const OV={};'esteh:Es teh manis|esjeruk:Es jeruk|escampur:Es campur,Es teler,Es buah|escendol:Es cendol,Es doger|eskelapa:Es kelapa muda,Air kelapa murni|matcha:Es cincau|tea:Wedang jahe|soup:Wedang ronde|escoklat:Es cokelat susu|matcha:Matcha latte|boba:Teh susu boba|esteh:Thai tea|jusmangga:Jus mangga|jusmerah:Jus jambu,Jus stroberi susu|coffee:Kopi latte tanpa gula|kopiesu:Es kopi americano|martabak:Martabak manis cokelat keju,Martabak telur,Terang bulan mini,Serabi|klepon:Klepon,Cenil|choco:Brownies|onde:Onde-onde|lapis:Kue lapis,Bolu kukus,Putu ayu|lontong:Lemper,Arem-arem,Nagasari,Ketupat sayur,Kupat tahu|getuk:Getuk|shrimp:Udang goreng tepung|squid:Cumi goreng tepung|salak:Salak|rambutan:Rambutan|nanas:Nanas|jambu:Jambu biji|durian:Durian|hijaumelon:Melon|corn:Jagung rebus|kerupuk:Emping,Rengginang|tempe:Orek tempe,Tahu tempe bacem|meat:Ati ampela goreng|soup:Bakmi ayam,Gulai ikan|noodle:Bakmi ayam|gado:Ketoprak,Rujak cingur,Tahu campur,Tahu gimbal|fritter:Cilok bumbu kacang|egg:Telur balado,Telur gulung|bread:Roti isi cokelat|bkh:Bubur sumsum,Kolak pisang'.split('|').forEach(p=>{const[k,v]=p.split(':');v.split(',').forEach(n=>OV[n]=k)});
+Object.assign(OV,{"Seblak ceker": "soup", "Seblak seafood": "soup", "Seblak sosis bakso": "soup", "Seblak mie": "noodle", "Seblak makaroni": "noodle", "Seblak tulang": "soup", "Kerang rebus": "fish", "Kerang saus padang": "fish", "Kepiting saus padang": "shrimp", "Udang bakar": "shrimp", "Udang asam manis": "shrimp", "Cumi bakar": "shrimp", "Cumi hitam": "shrimp", "Ikan kakap bakar": "fish", "Gurame goreng": "fish", "Gurame asam manis": "fish", "Telur asin": "egg", "Ayam kampung goreng": "chicken", "Cakalang suwir": "fish", "Basreng": "chip", "Wafer cokelat": "biskuit", "Wafer keju": "biskuit", "Makaroni pedas": "chip", "Keripik kentang": "chip", "Keripik singkong balado": "chip", "Keripik pisang": "chip", "Popcorn": "chip", "Stik keju": "biskuit", "Kacang atom": "nut", "Permen": "cake", "Jelly": "cake", "Maklor": "chip", "Cilor": "chip", "Papeda gulung": "egg", "Sosis mercon": "meat", "Bakso aci": "bakso", "Mie lidi": "chip", "Cuanki": "bakso", "Tahu crispy": "tempe", "Bakwan jagung": "cake", "Tape goreng": "cake", "Roti sobek": "bread", "Puding": "cake", "Agar-agar": "cake", "Bakpia Pathok": "cake", "Air mineral botol": "coconut", "Teh kemasan botol": "esteh", "Susu UHT cokelat": "milk", "Kurma": "apple", "Salak pondoh": "apple"});
 Object.assign(OV,{"Ristretto": "coffee", "Doppio": "coffee", "Espresso macchiato": "coffee", "Cortado": "coffee", "Magic coffee": "coffee", "Japanese iced coffee": "kopiesu", "AeroPress": "coffee", "French press": "coffee", "Nitro cold brew": "kopiesu", "Oat latte": "coffee", "Almond latte": "coffee", "Sea salt latte": "coffee", "Es kopi susu klepon": "kopiesu", "Es kopi regal": "kopiesu", "Mont blanc coffee": "kopiesu", "Espresso tonic": "kopiesu", "Orange americano": "kopiesu", "Kopi joss": "coffee", "Kopi jahe": "coffee", "Kopi tarik": "coffee", "Hojicha frappe": "matcha", "Cookies and cream frappe": "escoklat", "Milo dinosaur": "escoklat", "Es krim soda": "esjeruk", "Apple tea": "esteh", "Hibiscus tea": "tea", "Lemongrass tea": "tea", "Kombucha": "esteh", "Potato wedges": "chip", "Tahu cabai garam": "tempe", "Chicken pop": "chicken", "Singkong keju": "cake", "Garlic bread": "bread", "Quesadilla": "bread", "Takoyaki": "cake", "Roti maryam": "bread", "French toast": "bread", "Crepes": "cake", "Soft cookies": "cake", "Muffin": "cake", "Eclair": "cake", "Panna cotta": "cake", "Pisang nugget": "pisgor"});
 Object.assign(OV,{"Sambal bawang": "chili", "Sambal korek": "chili", "Sambal ijo": "chili", "Sambal tomat": "chili", "Sambal pecel Madiun": "chili", "Sambal tumpang": "chili", "Sambal bajak": "chili", "Sambal dabu-dabu": "chili", "Sambal mangga": "chili", "Sambal kecap": "chili", "Sambal tempe": "chili", "Sambal teri": "chili", "Kerupuk udang": "kerupuk", "Kerupuk kulit (rambak)": "kerupuk", "Kerupuk puli": "kerupuk", "Peyek teri": "kerupuk", "Serundeng": "leaf", "Koya": "leaf", "Acar timun": "leaf", "Nugget ayam": "chicken", "Sosis ayam rebus": "meat", "Bakso goreng": "meat", "Otak-otak goreng": "fish", "Dimsum udang": "shrimp"});
 Object.assign(OV,{"Kentang goreng": "chip", "Onion ring": "chip", "Chicken wings": "chicken", "Chicken nugget": "chicken", "Cireng salju": "cake", "Pisang goreng keju cokelat": "pisgor", "Nachos": "chip", "Dimsum ayam": "chicken", "Mix platter": "chip", "Sosis goreng": "meat", "Spaghetti bolognese": "noodle", "Spaghetti carbonara": "noodle", "Spaghetti aglio olio": "noodle", "Chicken steak": "chicken", "Beef burger": "bread", "Chicken burger": "bread", "Club sandwich": "bread", "Chicken katsu curry rice": "rice", "Rice bowl ayam sambal matah": "rice", "Nasi ayam salted egg": "rice", "Croissant": "bread", "Cinnamon roll": "bread", "Waffle es krim": "cake", "Pancake madu": "cake", "Cheesecake": "cake", "Tiramisu": "cake", "Churros": "cake", "Roti bakar keju": "rotibakar", "Banana split": "cake", "Es krim gelato": "cake", "Long black": "coffee", "Dirty latte": "coffee", "Vietnam drip": "coffee", "Salted caramel latte": "coffee", "Butterscotch latte": "coffee", "Coconut latte": "coffee", "Es kopi susu pandan": "kopiesu", "Avocado coffee": "jusavo", "Coffee frappe": "kopiesu", "Chocolate frappe": "escoklat", "Strawberry matcha latte": "matcha", "Earl grey milk tea": "esteh", "Thai green tea": "matcha", "Milkshake cokelat": "escoklat", "Smoothie stroberi pisang": "jusmerah", "Lychee yakult": "esjeruk", "Mango yakult": "jusmangga", "Lemon squash": "esjeruk", "Blue ocean mocktail": "esteh", "Chamomile tea": "tea"});
@@ -1304,7 +1360,7 @@ function viewStat(){
 
 /* profil */
 function viewProf(){const p=S.prof,T=targets();
- const head=p?`<div class="card pad"><div class="row"><div><b>${p.s==='m'?'Laki-laki':'Perempuan'} · ${p.a} th</b><div class="mut">${fm(p.w)} kg · ${p.h} cm</div><div class="mut">${ACT[p.act]||''} · ${GOAL[p.g]}</div></div><button class="pill" data-a="prof">Ubah</button></div></div>`
+ const head=p?`<div class="card pad"><div class="row"><div><b>${p.s==='m'?'Laki-laki':'Perempuan'} · ${p.a} th</b><div class="mut">${fm(p.w)} kg · ${p.h} cm</div><div class="mut">${ACT[p.act]||''} · ${GOAL[p.g]}</div></div><button class="pill" data-a="prof">Ubah</button></div></div>${saranProf(p)}`
  :`<div class="card pad"><b>Atur profil untuk target personal</b><div class="mut" style="margin:4px 0 8px">Sekarang memakai target umum orang dewasa (2.000 kcal). Isi usia, berat, tinggi, dan aktivitas agar target sesuai Anda.</div><button class="big" data-a="prof" style="margin-top:6px">Isi profil</button></div>`;
  const lk=(a,ic,t,sub='')=>`<button class="item" data-a="${a}"><span class="ic">${M(ic)}</span><span class="grow"><b>${t}</b><div class="mut">${sub}</div></span><span class="chev" aria-hidden="true">${I('back').replace('M15 5l-7 7 7 7','M9 5l7 7-7 7')}</span></button>`;
  const tv=[['Kalori',nf(T.kcal)+' kcal'],['Protein',fm(T.p)+' g'],['Karbohidrat',fm(T.c)+' g'],['Lemak',fm(T.f)+' g'],['Serat',fm(T.fi)+' g'],['Batas gula',fm(T.su)+' g'],['Batas natrium',nf(T.na)+' mg'],['Air minum',T.water+' gelas']];
@@ -1546,18 +1602,31 @@ function manageDlg(){
   d.querySelector('#nw').onclick=()=>customForm(null,()=>manageDlg())};draw()}
 
 /* profil & target */
+const saranProf=p=>{if(!p||p.g!==1)return'';const imt=p.w/(p.h/100)**2;
+ const L=[['#f59e0b','M7 3v7M5 3v4a2 2 0 0 0 4 0V3M7 10v11M17 21V3c-3 2-3 9 0 10','Makan lebih sering','3 kali makan, 2–3 camilan'],['#ef4444','M12 3c-4 0-7 7-7 11a7 7 0 0 0 14 0c0-4-3-11-7-11z','Protein tiap makan','Telur, ayam, ikan, tempe, tahu'],['#16a34a','M5 19c0-9 6-14 15-14 0 9-5 15-14 14zM5 19l8-8','Camilan padat energi','Susu, kacang, alpukat, pisang'],['#0a66e8','M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12','Latihan kekuatan','2–3 kali seminggu'],['#5b6ee1','M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z','Tidur cukup','7–9 jam tiap malam']];
+ const c=imt>25?'IMT Anda sudah di atas normal. Konsultasikan dulu dengan dokter atau ahli gizi.':imt<18.5?'IMT Anda di bawah normal. Kalau berat sulit naik, periksakan ke dokter.':'';
+ return `<h2>Saran naik berat badan</h2><div class="card saran">${L.map(x=>`<div class="item"><span class="sic" style="background:${x[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x[1]}"/></svg></span><span class="grow">${x[2]}<div class="mut">${x[3]}</div></span></div>`).join('')}</div>${c?`<p class="mut note">${c}</p>`:''}`};
 function profDlg(){
- const p=S.prof||{s:'m',a:30,w:60,h:165,act:1.375,g:0};let s=p.s;
- const d=show(`<div class="row stick"><button class="cancel" data-a="close">Batal</button><b>Profil</b><button class="sv" id="ok">Simpan</button></div>
- <div class="seg" id="sx"><button data-s="m" class="${s==='m'?'on':''}">Laki-laki</button><button data-s="f" class="${s==='f'?'on':''}">Perempuan</button></div>
- <label>Usia (tahun)<input id="pa" inputmode="numeric" value="${p.a}"></label><label>Berat badan (kg)<input id="pw" inputmode="decimal" value="${fm(p.w)}"></label><label>Tinggi badan (cm)<input id="ph" inputmode="numeric" value="${p.h}"></label>
- <label>Aktivitas<select id="pc">${Object.entries(ACT).map(([v,t])=>`<option value="${v}" ${+v===p.act?'selected':''}>${t}</option>`).join('')}</select></label>
- <label>Tujuan<select id="pg">${Object.entries(GOAL).map(([v,t])=>`<option value="${v}" ${+v===p.g?'selected':''}>${t}</option>`).join('')}</select></label>
- <p class="mut note">Untuk dewasa. Target dihitung otomatis dari data ini, dan bisa diubah manual lewat Ubah target.</p><p class="out" id="err"></p>`);
- d.querySelectorAll('#sx button').forEach(b=>b.onclick=()=>{s=b.dataset.s;d.querySelectorAll('#sx button').forEach(x=>x.classList.toggle('on',x===b));pil(d.querySelector('#sx'),'sx',1)});pil(d.querySelector('#sx'),'sx',0);
- d.querySelector('#ok').onclick=()=>{const a=Math.round(num(d.querySelector('#pa').value)),w=num(d.querySelector('#pw').value),h=Math.round(num(d.querySelector('#ph').value)),er=d.querySelector('#err');
-  if(a<15||a>90)return er.textContent='Usia harus 15 sampai 90 tahun.';if(w<30||w>250)return er.textContent='Berat badan harus 30 sampai 250 kg.';if(h<120||h>230)return er.textContent='Tinggi badan harus 120 sampai 230 cm.';
-  S.prof={s,a,w,h,act:+d.querySelector('#pc').value,g:+d.querySelector('#pg').value};save();d.close();render();toast('Profil tersimpan')}}
+ const p=S.prof||{s:'m',a:30,w:60,h:165,act:1.375,g:0};
+ const inp=(id,l,v,m='decimal',ph='')=>`<label>${l}<input id="${id}" inputmode="${m}" placeholder="${ph}" value="${esc(String(v??''))}"></label>`;
+ const pil_=(id,l,o,v)=>`<label>${l}<select id="${id}">${Object.entries(o).map(([k,t])=>`<option value="${k}" ${+k===v?'selected':''}>${t}</option>`).join('')}</select></label>`;
+ const d=show(`<div class="row stick"><button class="cancel" data-a="close">‹ Kembali</button><b>Profil saya</b><span style="width:48px"></span></div>
+ <div class="fp"><h3>Data diri</h3>${inp('pn','Nama',p.nm||'','text','Nama Anda')}
+ <label>Jenis kelamin<select id="ps"><option value="m" ${p.s==='m'?'selected':''}>Laki-laki</option><option value="f" ${p.s==='f'?'selected':''}>Perempuan</option></select></label>
+ ${inp('pa','Usia (tahun)',p.a,'numeric')}
+ <h3>Ukuran tubuh</h3>${inp('ph','Tinggi badan (cm)',p.h,'numeric')}${inp('pw','Berat badan (kg)',fm(p.w))}${inp('pt','Target berat (kg)',p.tw?fm(p.tw):'','decimal','opsional')}${inp('pl','Lingkar pinggang (cm)',p.lp?fm(p.lp):'','decimal','opsional')}
+ <h3>Gaya hidup</h3>${pil_('pc','Aktivitas',ACT,p.act)}${pil_('pg','Tujuan',GOAL,p.g)}
+ </div><div class="ring-p" id="rk" aria-live="polite"></div><div id="sr"></div>
+ <p class="mut note">Untuk dewasa, tidak untuk ibu hamil atau menyusui. Target harian bisa diubah manual lewat Ubah target.</p><p class="out" id="err"></p><button class="big" id="ok">Simpan profil</button>`,1);
+ const $d=x=>d.querySelector(x),n=id=>num($d(id).value);
+ const baca=()=>({s:$d('#ps').value,a:Math.round(n('#pa')),w:n('#pw'),h:Math.round(n('#ph')),act:+$d('#pc').value,g:+$d('#pg').value,nm:$d('#pn').value.trim().slice(0,30),tw:n('#pt')||0,lp:n('#pl')||0});
+ const salah=o=>o.a<15||o.a>90?'Usia harus 15 sampai 90 tahun.':o.h<120||o.h>230?'Tinggi badan harus 120 sampai 230 cm.':o.w<30||o.w>250?'Berat badan harus 30 sampai 250 kg.':o.tw&&(o.tw<30||o.tw>250)?'Target berat harus 30 sampai 250 kg.':o.lp&&(o.lp<40||o.lp>200)?'Lingkar pinggang harus 40 sampai 200 cm.':'';
+ const hitung=()=>{const o=baca(),el=$d('#rk');if(salah(o)){el.innerHTML='';$d('#sr').innerHTML='';return}
+  $d('#sr').innerHTML=saranProf(o);
+  const imt=o.w/(o.h/100)**2,kat=imt<18.5?'Kurus':imt<=25?'Normal':imt<=27?'Gemuk':'Obesitas',lama=S.prof;S.prof=o;const kc=auto().kcal;S.prof=lama;
+  el.innerHTML=`<div><b>${fm(imt)}</b><span>IMT · ${kat}</span></div><div><b>${nf(kc)}</b><span>kkal per hari</span></div>`};
+ d.querySelectorAll('input,select').forEach(x=>x.oninput=hitung);hitung();
+ $d('#ok').onclick=()=>{const o=baca(),e=salah(o);if(e)return $d('#err').textContent=e;S.prof=o;save();d.close();render();toast('Profil tersimpan')}}
 function tgtDlg(){
  const T=targets(),A=auto(),F=[['kcal','Kalori','kcal'],['p','Protein','g'],['c','Karbohidrat','g'],['f','Lemak','g'],['fi','Serat','g'],['su','Batas gula','g'],['na','Batas natrium','mg'],['water','Air minum','gelas']];
  const d=show(`<div class="row stick"><button class="cancel" data-a="close">Batal</button><b>Target harian</b><button class="sv" id="ok">Simpan</button></div>${F.map(([k,l,u])=>`<label>${l} (${u})<input data-k="${k}" inputmode="numeric" value="${fm(T[k])}"></label>`).join('')}<button class="big soft" id="au">Kembali ke hitungan otomatis</button><p class="out" id="err"></p>`);
