@@ -113,6 +113,19 @@ h2{font-size:18px;font-weight:800;margin:22px 4px 8px}
 .deret svg{width:23px;height:23px;fill:currentColor;stroke:none}
 .deret svg.garis{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round}
 
+#dlg a:not(.big){color:var(--g);font-weight:700}
+
+/* pop up menu profil */
+.pop{padding:4px 4px 0}
+.pop .judul{font-size:19px;font-weight:800;margin-bottom:12px;outline:none}
+.pop .sub{font-size:15px;font-weight:800;margin:22px 0 8px;padding-top:18px;border-top:1px solid var(--line,#8883)}
+.pop .mut{font-size:13.5px;line-height:1.65}.pop p.mut+p.mut{margin-top:10px}
+.pop details summary{padding:3px 0;line-height:1.5}.pop details p.mut{padding:2px 0 4px}
+.pop .big{margin-top:10px}.pop .big:first-of-type{margin-top:22px}
+dialog .pop label{display:block;margin-top:16px;padding:14px 16px;font-size:13.5px;font-weight:700}
+dialog .pop label input{display:block;width:100%;margin-top:8px;padding:11px 14px;text-align:left;background:var(--card);border-radius:10px;font-size:16px}
+.pop .out:empty{display:none}.pop .out{margin-top:10px}
+
 /* ringkasan */
 .sumc .big2{font-size:26px;font-weight:800;letter-spacing:-.02em}
 .sumc p{margin-top:8px;font-size:14px}
@@ -1462,7 +1475,7 @@ function viewHome(){
  const ws=rs[7].s;
  const water=`<div class="card pad"><div class="row"><div class="row" style="gap:12px"><span class="ic round" style="background:${WN.c}">${I('drop')}</span><span><b>Air minum</b><div class="mut">${w} dari ${wt} gelas (${nf(w*250)} ml)</div></span></div><div class="wctl"><button data-a="wadj" data-v="-1" aria-label="Kurangi satu gelas">−</button><button data-a="wadj" data-v="1" aria-label="Tambah satu gelas">+</button></div></div><div class="drops">${dr}</div><span class="chip ${ws[0]}" data-ck="water" data-s="${ws[0]}">${ws[1]}</span>${saran('water',ws[0])}</div>`;
  const ingat=S.prof?'':`<div class="card pad prow"><span class="ic">${I('user')}</span><span class="grow"><b>Profil belum diisi</b></span><button data-a="prof">Lengkapi profil</button></div>`;
- return nav+ingat+hero+`<div style="margin-top:14px"></div>`+sumc+`<h2>Air minum</h2>${water}<h2>Kebutuhan harian</h2><div class="card">${rs.filter(x=>['kcal','p','c','f','fi'].includes(x.nu.k)).map(nuRow).join('')}</div><h2>Dibatasi</h2><div class="card">${rs.filter(x=>x.nu.t==='limit').map(nuRow).join('')}</div>${homeLog(L,T)}<p class="mut note" style="text-align:center">Nilai gizi makanan adalah perkiraan rata-rata.</p>`}
+ return nav+ingat+hero+`<div style="margin-top:14px"></div>`+sumc+`<h2>Air minum</h2>${water}<h2>Kebutuhan harian</h2><div class="card">${rs.filter(x=>['kcal','p','c','f','fi'].includes(x.nu.k)).map(nuRow).join('')}</div><h2>Dibatasi</h2><div class="card">${rs.filter(x=>x.nu.t==='limit').map(nuRow).join('')}</div>${homeLog(L,T)}<p class="mut note" style="text-align:center">Nilai gizi makanan adalah perkiraan rata-rata.</p><p class="mut note" style="text-align:center">Nutrifa, aplikasi catat nutrisi harian · <a href="privasi.html">Kebijakan privasi</a></p>`}
 
 /* olahraga: kkal = MET x berat (kg) x jam */
 const EX=[['Jalan santai',3.5],['Jalan cepat',4.8],['Lari santai',8],['Lari cepat',11],['Bersepeda',6.8],['Renang',6],['Senam aerobik',6.5],['Latihan beban',5],['Yoga',2.8],['Badminton',5.5],['Futsal',8],['Naik tangga',8],['Bersih-bersih rumah',3.3],['Lainnya (isi kkal sendiri)',0],['Sepak bola',7],['Basket',6.5],['Bola voli',4],['Tenis',7.3],['Tenis meja',4],['Pencak silat / bela diri',10],['Lompat tali',11],['HIIT',8],['Mendaki gunung',6.5],['Pilates',3],['Zumba / dansa',6],['Berkebun',3.8],['Senam pagi / SKJ',4.8],['Senam irama',5.5],['Senam poco-poco',5],['Senam lantai',3.8],['Senam lansia',3],['Senam jantung sehat',5],['Senam kebugaran (step)',8.5],['Senam aerobik low impact',5],['Senam aerobik high impact',7.3],['Aqua aerobik',5.3],['Tai chi',3],['Peregangan',2.3],['Kalistenik (push-up, sit-up)',8],['Plank dan latihan inti',3.8],['Angkat beban berat',6],['Circuit training',8],['CrossFit',8],['Kettlebell',9.8],['Treadmill',9],['Elliptical',5],['Mesin dayung',7],['Sepeda statis',7],['Spinning',8.5],['Bersepeda santai',4],['Sepeda gunung',8.5],['Renang santai',6],['Renang cepat',9.8],['Jalan naik bukit',6],['Nordic walking',6],['Jalan bersama anjing',3],['Tinju / samsak',7.8],['Muay thai',10.3],['Taekwondo / karate',10],['Squash',7.3],['Bola tangan',8],['Hoki',8],['Bola voli pantai',8],['Sepak takraw',5],['Softball / kasti',5],['Golf',4.8],['Bowling',3],['Panahan',3.9],['Panjat tebing',8],['Sepatu roda',7.5],['Skateboard',5],['Kayak / dayung',5],['Tari tradisional',4.5],['Memasak',1.8],['Mencuci mobil',2.5],['Mencuci baju',2.3],['Menyapu dan mengepel',3.5]];
@@ -1662,7 +1675,7 @@ function viewProf(){const p=S.prof,T=targets();
 let sp=false;
 const sRow=(a,ic,c,t,sub='')=>`<button class="item" data-a="${a}"><span class="sic" style="background:${c}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P['s_'+ic]}"/></svg></span><span class="grow">${t}<div class="mut">${sub}</div></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></button>`;
 const verBar=()=>`<div class="ver"><span class="mut">Versi 1.0</span><b class="brand" translate="no"><svg viewBox="150 130 724 770" aria-hidden="true">${document.querySelector('#logoSrc').innerHTML}</svg>Nutrifa</b><span class="mut">Catat Nutrisi</span></div>`;
-const viewSet=()=>[['Pengelolaan',[['myfoods','book','#0f766e','Makanan saya',S.custom.length+' makanan buatan sendiri']]],['Konfigurasi',[['themeset','moon','#5b6ee1','Tema',{auto:'Otomatis',light:'Terang',dark:'Gelap'}[S.theme]]]],['Cadangan',[['acct','cloud','#7a5af0','Sinkronisasi cloud'],['share','box','#7a5af0','Cadangan ke Google Drive','Pilih Drive saat membagikan'],['export','down','#9333ea','Simpan file cadangan','Unduh file JSON'],['copy','notebook','#7a5af0','Salin teks cadangan'],['import','down','#9333ea','Pulihkan data','Dari file atau teks']]],['Aplikasi',[['pasang','down','#11874a','Pasang di HP','Bisa dibuka tanpa internet']]],['Lain-lain',[['reset','trash','#d92d4a','Hapus semua data']]]].map(g=>`<h2>${g[0]}</h2><div class="card">${g[1].map(x=>sRow(...x)).join('')}</div>`).join('')+verBar();
+const viewSet=()=>[['Pengelolaan',[['myfoods','book','#0f766e','Makanan saya',S.custom.length+' makanan buatan sendiri']]],['Konfigurasi',[['themeset','moon','#5b6ee1','Tema',{auto:'Otomatis',light:'Terang',dark:'Gelap'}[S.theme]]]],['Cadangan',[['acct','cloud','#7a5af0','Sinkronisasi cloud'],['bkdlg','box','#9333ea','Cadangan & pulihkan','File, Google Drive, atau teks']]],['Aplikasi',[['pasang','down','#11874a','Pasang di HP','Bisa dibuka tanpa internet'],['panduan','book','#0a66e8','Panduan & tanya jawab'],['bagiapp','box','#0891b2','Bagikan ke teman'],['perbarui','down','#0f766e','Periksa pembaruan']]],['Lain-lain',[['privasi','notebook','#5b6ee1','Kebijakan privasi'],['masukan','user','#168a4f','Kirim masukan','Lapor data gizi yang salah'],['tentang','book','#7a5af0','Tentang Nutrifa','Sumber data gizi'],['reset','trash','#d92d4a','Hapus semua data'],['hapusakun','trash','#b91c3c','Hapus akun','Beserta data di server']]]].map(g=>`<h2>${g[0]}</h2><div class="card">${g[1].map(x=>sRow(...x)).join('')}</div>`).join('')+verBar();
 /* getar, pindah tab, keadaan kosong */
 let fresh=null,seenT=null;
 const hap=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
@@ -1714,7 +1727,7 @@ function gerak(an){
  if(!an&&same&&SH.w!=null&&w>SH.w&&!cm_){const st=Math.min(45,600/w);dr.slice(0,w).forEach((b,i)=>{b.classList.add('wv');b.style.setProperty('--d',i*st+'ms')});
   if(SH.w<T.water&&w>=T.water)dr[T.water-1]?.classList.add('gl')}
  SH.w=w;SH.d=cd}
-function render(){
+function render(){segarkanUsia();
  S.log.forEach(x=>{if(x.meal==='s'||x.meal==='d')x.meal='m'});
  applyTheme();$('#ttl').textContent=['Hari Ini','Riwayat','Progres','Profil','Edukasi'][tab];
  $('#bk').hidden=!(sp||tab===4);$('#edub').innerHTML=I('edu');$('#edub').classList.toggle('on',!sp&&tab===4);$('#cl').hidden=$('#theme').hidden=sp;$('#edub').hidden=sp||tab===4;if(sp)$('#ttl').textContent='Pengaturan';
@@ -1908,21 +1921,26 @@ const saranProf=p=>{if(!p||p.g!==1)return'';const imt=p.w/(p.h/100)**2;
  const L=[['#f59e0b','M7 3v7M5 3v4a2 2 0 0 0 4 0V3M7 10v11M17 21V3c-3 2-3 9 0 10','Makan lebih sering','3 kali makan, 2–3 camilan'],['#ef4444','M12 3c-4 0-7 7-7 11a7 7 0 0 0 14 0c0-4-3-11-7-11z','Protein tiap makan','Telur, ayam, ikan, tempe, tahu'],['#16a34a','M5 19c0-9 6-14 15-14 0 9-5 15-14 14zM5 19l8-8','Camilan padat energi','Susu, kacang, alpukat, pisang'],['#0a66e8','M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12','Latihan kekuatan','2–3 kali seminggu'],['#5b6ee1','M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z','Tidur cukup','7–9 jam tiap malam']];
  const c=imt>25?'IMT Anda sudah di atas normal. Konsultasikan dulu dengan dokter atau ahli gizi.':imt<18.5?'IMT Anda di bawah normal. Kalau berat sulit naik, periksakan ke dokter.':'';
  return `<h2>Saran naik berat badan</h2><div class="card saran">${L.map(x=>`<div class="item"><span class="sic" style="background:${x[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x[1]}"/></svg></span><span class="grow">${x[2]}<div class="mut">${x[3]}</div></span></div>`).join('')}</div>${c?`<p class="mut note">${c}</p>`:''}`};
+/* usia dihitung dari tanggal lahir */
+function umur(tl){const [y,m,d]=String(tl).split('-').map(Number),n=new Date();return n.getFullYear()-y-(n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<d)?1:0)}
+function segarkanUsia(){const p=S.prof;if(p?.tl)p.a=umur(p.tl)}
 function profDlg(){
+ segarkanUsia();
+ const lahir=x=>{const d=new Date();d.setFullYear(d.getFullYear()-x);return iso(d)};
  const p=S.prof||{s:'m',a:30,w:60,h:165,act:1.375,g:0};
  const inp=(id,l,v,m='decimal',ph='')=>`<label>${l}<input id="${id}" inputmode="${m}" placeholder="${ph}" value="${esc(String(v??''))}"></label>`;
  const pil_=(id,l,o,v)=>`<label>${l}<select id="${id}">${Object.entries(o).map(([k,t])=>`<option value="${k}" ${+k===v?'selected':''}>${t}</option>`).join('')}</select></label>`;
  const d=show(`<div class="row stick"><button class="cancel" data-a="close">‹ Kembali</button><b>Profil saya</b><span style="width:48px"></span></div>
  <div class="fp"><h3>Data diri</h3>${inp('pn','Nama',p.nm||'','text','Nama Anda')}
  <label>Jenis kelamin<select id="ps"><option value="m" ${p.s==='m'?'selected':''}>Laki-laki</option><option value="f" ${p.s==='f'?'selected':''}>Perempuan</option></select></label>
- ${inp('pa','Usia (tahun)',p.a,'numeric')}
+ <label>Tanggal lahir<input type="date" id="tl" min="${lahir(91)}" max="${lahir(15)}" value="${esc(p.tl||'')}"></label>${S.prof&&!S.prof.tl?`<p class="mut note">Usia tersimpan ${S.prof.a} tahun. Isi tanggal lahir agar usia bertambah otomatis.</p>`:''}
  <h3>Ukuran tubuh</h3>${inp('ph','Tinggi badan (cm)',p.h,'numeric')}${inp('pw','Berat badan (kg)',fm(p.w))}${inp('pt','Target berat (kg)',p.tw?fm(p.tw):'','decimal','opsional')}${inp('pl','Lingkar pinggang (cm)',p.lp?fm(p.lp):'','decimal','opsional')}
  <h3>Gaya hidup</h3>${pil_('pc','Aktivitas',ACT,p.act)}${pil_('pg','Tujuan',GOAL,p.g)}
  </div><div class="ring-p" id="rk" aria-live="polite"></div><div id="sr"></div>
  <p class="mut note">Untuk dewasa, tidak untuk ibu hamil atau menyusui. Target harian bisa diubah manual lewat Ubah target.</p><p class="out" id="err"></p><button class="big" id="ok">Simpan profil</button>`,1);
  const $d=x=>d.querySelector(x),n=id=>num($d(id).value);
- const baca=()=>({s:$d('#ps').value,a:Math.round(n('#pa')),w:n('#pw'),h:Math.round(n('#ph')),act:+$d('#pc').value,g:+$d('#pg').value,nm:$d('#pn').value.trim().slice(0,30),tw:n('#pt')||0,lp:n('#pl')||0});
- const salah=o=>o.a<15||o.a>90?'Usia harus 15 sampai 90 tahun.':o.h<120||o.h>230?'Tinggi badan harus 120 sampai 230 cm.':o.w<30||o.w>250?'Berat badan harus 30 sampai 250 kg.':o.tw&&(o.tw<30||o.tw>250)?'Target berat harus 30 sampai 250 kg.':o.lp&&(o.lp<40||o.lp>200)?'Lingkar pinggang harus 40 sampai 200 cm.':'';
+ const baca=()=>({s:$d('#ps').value,a:$d('#tl').value?umur($d('#tl').value):S.prof?.a||0,tl:$d('#tl').value||S.prof?.tl||'',w:n('#pw'),h:Math.round(n('#ph')),act:+$d('#pc').value,g:+$d('#pg').value,nm:$d('#pn').value.trim().slice(0,30),tw:n('#pt')||0,lp:n('#pl')||0});
+ const salah=o=>!o.a?'Isi tanggal lahir.':!(o.a>=15&&o.a<=90)?'Usia harus 15 sampai 90 tahun.':o.h<120||o.h>230?'Tinggi badan harus 120 sampai 230 cm.':o.w<30||o.w>250?'Berat badan harus 30 sampai 250 kg.':o.tw&&(o.tw<30||o.tw>250)?'Target berat harus 30 sampai 250 kg.':o.lp&&(o.lp<40||o.lp>200)?'Lingkar pinggang harus 40 sampai 200 cm.':'';
  const hitung=()=>{const o=baca(),el=$d('#rk');if(salah(o)){el.innerHTML='';$d('#sr').innerHTML='';return}
   $d('#sr').innerHTML=saranProf(o);
   const imt=o.w/(o.h/100)**2,kat=imt<18.5?'Kurus':imt<=25?'Normal':imt<=27?'Gemuk':'Obesitas',lama=S.prof;S.prof=o;const kc=auto().kcal;S.prof=lama;
@@ -1941,8 +1959,8 @@ function themeDlg(){const o=[['auto','Otomatis'],['light','Terang'],['dark','Gel
 
 /* cadangan */
 const row=(a,ic,t,sub='')=>`<button class="item" data-a="${a}"><span class="ic">${M(ic)}</span><span class="grow"><b>${t}</b><div class="mut">${sub}</div></span></button>`;
-const dlgList=(t,rows)=>show(`<p><b>${t}</b></p><div class="card" style="margin:10px 0">${rows}</div><button class="big ghost" data-a="close">Tutup</button>`);
-function bkDlg(){dlgList('Cadangan data',row('export','down','Simpan file cadangan','Unduh file JSON')+row('share','up','Cadangkan ke Google Drive','Pilih Drive saat membagikan')+row('copy','bowl','Salin teks cadangan','Tempel di tempat yang aman')+row('import','up','Pulihkan data','Dari file atau teks cadangan'))}
+const dlgList=(t,rows)=>show(`<div class="pop"><p class="judul" tabindex="-1" autofocus>${t}</p><div class="card">${rows}</div><button class="big ghost" data-a="close">Tutup</button></div>`);
+function bkDlg(){dlgList('Cadangan data',row('export','down','Simpan file cadangan','Unduh file JSON')+row('share','up','Cadangkan ke Google Drive','Pilih Drive saat membagikan')+row('copy','other','Salin teks cadangan','Tempel di tempat yang aman')+row('import','up','Pulihkan data','Dari file atau teks cadangan'))}
 async function shareBk(){const f=new File([JSON.stringify(S)],'nutrifa-'+today()+'.txt',{type:'text/plain'});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}}else{exportData();toast('File diunduh, unggah ke Drive')}}
 async function copyBk(){const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast('Cadangan disalin')}catch(e){const d=show(`<p><b>Salin teks ini</b></p><textarea id="x" readonly></textarea><button class="big ghost" data-a="close">Tutup</button>`);const x=d.querySelector('#x');x.value=t;x.select()}}
 function exportData(){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='nutrifa-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('Cadangan diunduh')}catch(e){toast('Gagal mengunduh',1)}}
@@ -1963,7 +1981,35 @@ async function pasangApp(){
  const t=matchMedia('(display-mode:standalone)').matches?'Nutrifa sudah terpasang dan sedang dibuka sebagai aplikasi.':!location.protocol.startsWith('http')?'Pemasangan baru aktif setelah folder aplikasi diunggah ke hosting HTTPS.':/iphone|ipad/i.test(navigator.userAgent)?'Di Safari, ketuk tombol Bagikan, lalu pilih "Tambahkan ke Layar Utama".':'Buka menu browser, lalu pilih "Instal aplikasi" atau "Tambahkan ke layar utama".';
  show(`<p><b>Pasang di HP</b></p><p class="mut">${t}</p><button class="big" data-a="close">Tutup</button>`)}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* bantuan, berbagi, pembaruan */
+const WA='6282329830446'; /* nomor WhatsApp admin, format 628xxxxxxxxxx */
+const URLAPP='https://hendy-pratama.github.io/nutrifa/';
+function panduanDlg(){const q=(t,j)=>`<details style="padding:11px 0;border-bottom:1px solid var(--line,#8883)"><summary style="font-weight:800;cursor:pointer">${t}</summary><p class="mut" style="margin:6px 0 0">${j}</p></details>`;
+ show(`<div class="pop"><p class="judul" tabindex="-1" autofocus>Panduan singkat</p><p class="mut">1. Lengkapi profil agar target dihitung sesuai tubuh Anda.<br>2. Ketuk tombol + untuk mencatat makanan.<br>3. Pantau berat badan dan nutrisi di menu Progres.</p><p class="sub">Tanya jawab</p>`
+ +q('Apakah harus masuk akun?','Tidak. Akun hanya diperlukan untuk sinkronisasi antarperangkat.')
+ +q('Apakah bisa dipakai tanpa internet?','Pencatatan tersimpan di HP. Login, sinkronisasi, dan pencarian barcode perlu internet.')
+ +q('Kenapa target saya berubah?','Target otomatis mengikuti profil dan berat terbaru. Rinciannya ada di Profil, "Dari mana target saya?".')
+ +q('Bagaimana pindah HP?','Masuk dengan akun yang sama, atau pakai menu Cadangan & pulihkan.')
+ +`<button class="big" data-a="close">Tutup</button></div>`)}
+async function bagiApp(){const d={title:'Nutrifa',text:'Catat nutrisi harian dengan Nutrifa',url:URLAPP};
+ if(navigator.share){try{await navigator.share(d)}catch(e){}return}
+ window.open('https://wa.me/?text='+encodeURIComponent(d.text+' '+URLAPP),'_blank','noopener')}
+async function perbarui(){
+ if(!navigator.onLine)return toast('Perlu internet untuk memperbarui',1);
+ toast('Mengambil versi terbaru…');
+ try{if(window.caches)for(const n of await caches.keys()){const c=await caches.open(n);
+   for(const r of await c.keys())if(r.url.startsWith(location.origin)){const baru=await fetch(r.url,{cache:'reload'});if(baru.ok)await c.put(r,baru)}}
+  await fetch(location.href,{cache:'reload'});
+  await(await navigator.serviceWorker?.getRegistration())?.update();
+  location.reload()}catch(e){toast('Gagal memperbarui, coba lagi',1)}}
+function masukanDlg(){
+ if(!WA)return show(`<div class="pop"><p class="judul" tabindex="-1" autofocus>Kirim masukan</p><p class="mut">Nomor WhatsApp admin belum diatur.</p><button class="big" data-a="close">Tutup</button></div>`);
+ const link=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t),btn=(t,isi)=>`<a class="big" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${link(isi)}">${t}</a>`;
+ show(`<div class="pop"><p class="judul" tabindex="-1" autofocus>Kirim lewat WhatsApp</p>${btn('Kirim masukan','Halo, saya punya masukan untuk Nutrifa: ')}${btn('Lapor data gizi salah','Halo, ada data gizi yang salah di Nutrifa.\nNama makanan: \nSeharusnya: \nSumber: ')}<button class="big ghost" data-a="close">Tutup</button></div>`)}
+const tentangDlg=()=>show(`<div class="pop"><p class="judul" tabindex="-1" autofocus>Tentang Nutrifa</p><p class="mut">Aplikasi catat nutrisi harian. Versi 1.0.</p><p class="sub">Sumber data gizi</p><p class="mut">Nilai makanan bawaan adalah perkiraan rata-rata. Data produk dari barcode berasal dari Open Food Facts, yang diisi sukarelawan. Target energi memakai rumus Mifflin-St Jeor.</p><p class="mut">Nutrifa bukan pengganti saran dokter atau ahli gizi.</p><p class="sub">Dibuat oleh Jago Jualan</p><p class="mut">Jago Jualan adalah perusahaan digital marketing di Geger, Madiun, yang membantu UMKM lewat pembuatan website, profil Google Maps, dan iklan Meta Ads.</p><p class="mut"><a href="https://jago-jualan.com" target="_blank" rel="noopener">jago-jualan.com</a><br><a href="mailto:halo@jago-jualan.com">halo@jago-jualan.com</a><br>Jl. Barokah RT 25 RW 03, Geger, Madiun 63171</p><button class="big" data-a="close">Tutup</button></div>`);
+const privasi=()=>{location.href='privasi.html'};
 const A={
+panduan:panduanDlg,bagiapp:bagiApp,perbarui,masukan:masukanDlg,tentang:tentangDlg,privasi,
 ex:v=>exForm(v),extog:()=>{S.exAdd=S.exAdd===false;save();render()},
  tab:v=>{sp=false;tab=+v;anim=true;render();scrollTo(0,0)},
  day:v=>{const n=addDays(cd,+v);if(n>today())return;cd=n;anim=true;render()},
@@ -2016,6 +2062,17 @@ function viewProg(){const p=S.prof,tombol=(k,t)=>`<button data-a="pgt" data-v="$
 A.pgt=v=>{pgt=v;render()};
 A.wt=v=>wtForm(v);
 A.ringkas=ringkasDlg;
+A.hapusakun=()=>{
+ if(!sb||!CU)return show(`<div class="pop"><p class="judul" tabindex="-1" autofocus>Hapus akun</p><p class="mut">Masuk dulu ke akun yang ingin dihapus.</p><button class="big" data-a="close">Tutup</button></div>`);
+ const d=show(`<div class="pop"><p class="judul" tabindex="-1" autofocus>Hapus akun?</p><p class="mut">Akun <b translate="no">${esc(CU.email||'')}</b>, data di server, dan catatan di HP ini akan dihapus permanen.</p><label>Ketik HAPUS untuk melanjutkan<input id="kata" autocomplete="off"></label><p class="out" id="er"></p><button class="big" id="y" style="background:var(--over)">Hapus akun permanen</button><button class="big ghost" data-a="close">Batal</button></div>`),q=x=>d.querySelector(x);
+ q('#y').onclick=async e=>{
+  if(q('#kata').value.trim().toUpperCase()!=='HAPUS')return q('#er').textContent='Ketik HAPUS terlebih dahulu.';
+  e.target.disabled=true;
+  const r=await sb.rpc('hapus_akun').then(x=>x,x=>({error:x}));
+  if(r.error){e.target.disabled=false;return q('#er').textContent='Akun belum terhapus. '+(r.error.message||'Periksa internet.')}
+  CU=null;try{await sb.auth.signOut({scope:'local'})}catch(x){}
+  const th=S.theme;S=def();S.theme=th;save();try{localStorage.removeItem(SYNC)}catch(x){}
+  d.close();tab=0;cd=today();anim=true;render();cIcon();toast('Akun dan data dihapus',1)}};
 A.bagi=bagikan;
 /* tombol Kembali di hape: mundur sesuai urutan halaman yang dibuka (tab, Pengaturan, popup) */
 {const cur=()=>({v:1,tab,sp}),same=s=>s&&s.v&&s.tab===tab&&s.sp===sp;
@@ -2058,6 +2115,7 @@ render();
 /* masuk & sinkronisasi cloud */
 const SYNC='nutrifa_sync',TBL='nutrifa_data';
 let sb=null,CU=null,busy=0,pend=0,ver=0,timer=0,msg='',daftar=true,dlgOpen=false;
+const authErr=new URLSearchParams(location.hash.slice(1)).get('error_description')||new URLSearchParams(location.search).get('error_description');
 try{sb=window.supabase.createClient('https://pejukxnhwxhfjbmuvkrz.supabase.co','sb_publishable_r3zffKknNqrvysEd-slA9Q_BPJ5Mxhs')}catch(e){}
 const meta=()=>{try{return JSON.parse(localStorage.getItem(SYNC))||{}}catch(e){return{}}};
 const setMeta=o=>{try{localStorage.setItem(SYNC,JSON.stringify({...meta(),...o}))}catch(e){}};
@@ -2110,9 +2168,13 @@ function acctDlg(){dlgOpen=true;
   if(!c.email||c.password.length<6){q('#er').textContent='Isi email dan password (minimal 6 karakter).';return}
   try{const r=daftar?await sb.auth.signUp(c):await sb.auth.signInWithPassword(c);if(r.error)throw r.error;
    if(r.data.session){d.close();toast('Berhasil masuk')}else q('#er').textContent='Cek email Anda untuk konfirmasi, lalu masuk.'}catch(e){fail(e)}};
- q('#gg').onclick=async()=>{const r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split(/[?#]/)[0]}});if(r.error)fail(r.error)}}
+ q('#gg').onclick=async()=>{
+  if(!location.protocol.startsWith('http'))return q('#er').textContent='Login Google tidak bisa dari file. Buka aplikasi lewat alamat website (https).';
+  if(/FBAN|FBAV|Instagram|; wv\)/.test(navigator.userAgent))return q('#er').textContent='Google menolak login dari browser di dalam aplikasi. Buka alamat ini di Chrome atau Safari.';
+ const r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split(/[?#]/)[0]}});if(r.error)fail(r.error)}}
 Object.assign(P,{cl_ok:CLD+'M9.5 14.2l2 2 3.5-4',cl_off:CLD+'M4 4l16 16',cl_err:CLD+'M12 11.5v3M12 16.8h.01',cl_up:CLD+'M12 17v-5.5M9.8 13.5L12 11.3l2.2 2.2'});
 A.acct=acctDlg;$('#dlg').addEventListener('close',()=>{dlgOpen=false;$('#dlg').classList.remove('pd')});cIcon();
+if(authErr)setTimeout(()=>popup(`<p><b>Login gagal</b></p><p class="mut" translate="no">${esc(authErr)}</p><button class="big cancel" data-a="close">Tutup</button>`),800);
 if(sb)sb.auth.onAuthStateChange((ev,ses)=>{CU=ses?.user||null;setTimeout(()=>{cIcon();if(CU&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION'))cSync(skUid===CU.id)},0)});
 addEventListener('online',()=>cSync(true));document.addEventListener('visibilitychange',()=>{if(!document.hidden)cSync(true)});
 </script>
